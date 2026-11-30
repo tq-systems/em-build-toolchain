@@ -1,3 +1,20 @@
+## [5.2.0] - 2026-11-30
+### Added
+- bundles: sbom target merges the app SBOMs of a bundle with the core image SBOM into one CycloneDX
+  file below deploy/doc, the aarch64 image ships the core image SBOM and the CI template
+  .build-bundle-sbom runs the target
+- docker/common: the Python library tqem v1.0.0 and squashfs-tools for the sbom target
+- go-mod apps: the Go SBOM lists the license of each module, taken from the go-licenses manifest
+- tests: shell unit test for the SBOM handling of yarn-push
+
+### Changed
+- apps: the app SBOM is deployed below doc/ instead of shipping inside the empkg
+- ci: base CI templates v4.1.0
+
+### Fixed
+- apps: a frontend without a software bill of materials no longer breaks yarn-push, the build warns
+  and continues
+
 ## [5.1.2] - 2026-11-28
 ### Added
 - apps/service.mk: all service settings can be set in the app makefile before or after the include;
