@@ -33,3 +33,14 @@ sbom:
 		$(foreach text,${TQEM_SBOM_PURL_EXCLUDES},--exclude-purl '${text}')
 
 .PHONY: sbom
+
+# Checks every bundle SBOM against the vulnerability database and writes one report per bundle.
+# Run it after the sbom target.
+
+# A report against a stale database is worse than none, so an older database fails the run
+export GRYPE_DB_MAX_ALLOWED_BUILT_AGE ?= 120h
+
+cve-report:
+	bundle-cve-report.sh '${TQEM_SBOM_OUTPUT_PATH}'
+
+.PHONY: cve-report
