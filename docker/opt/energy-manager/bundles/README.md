@@ -75,3 +75,24 @@ em-image-core-<machine>.sbom-cyclonedx_merged.json.
 The package server packages.tq-group.com carries the packages without a doc folder. An app a
 bundle takes from there has no SBOM to merge and is listed under emos.apps_without_sbom. The
 merged SBOM of such a bundle covers the operating system and the apps from the deploy tree.
+
+### cve-report
+The cve-report target reads every merged SBOM below deploy/doc and writes one report per bundle
+next to it, named <bundle>-vulnerabilities.json. It runs after the sbom target and needs network
+access.
+
+    make build sbom cve-report
+
+The scanner is Grype. It updates its database first and prints the state of that database, so
+every report says what it was checked against. A database older than GRYPE_DB_MAX_ALLOWED_BUILT_AGE
+fails the run instead of producing a report against stale data.
+
+The report covers the Go modules and the npm packages of the apps. The operating system stays
+out: GRYPE_MATCH_STOCK_USING_CPES is false, so components without a language specific matcher are
+not matched by their CPE. The cve-check of Yocto covers those packages and knows which patches
+the recipes apply, which the CPE match cannot see.
+
+Two gaps remain. The C apps link their libraries dynamically and carry the text 'dynamically
+linked' instead of a version, so no match is possible for them. Apps without a frontend SBOM are
+missing from the input in the first place, the merged SBOM names them under
+emos.apps_without_sbom.
