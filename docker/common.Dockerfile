@@ -99,12 +99,23 @@ RUN git clone https://github.com/tq-systems/em-lib-shell /tmp/libshell \
 	&& git -C /tmp/libshell checkout v${LIB_SHELL_VERSION} \
 	&& make -C /tmp/libshell install && rm -rf /tmp/libshell
 
+# Vulnerability scanner for the bundle SBOM. It ships as a single binary, the tarball also
+# holds the licence and the readme. The hash is the one from grype_<version>_checksums.txt of the
+# release.
+ENV GRYPE_VERSION=0.122.1
+ARG GRYPE_SHA256=f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538
+RUN curl -fsSLo /tmp/grype.tar.gz https://github.com/anchore/grype/releases/download/v${GRYPE_VERSION}/grype_${GRYPE_VERSION}_linux_amd64.tar.gz \
+	&& echo "${GRYPE_SHA256}  /tmp/grype.tar.gz" | sha256sum -c - \
+	&& tar -xzf /tmp/grype.tar.gz -C /usr/local/bin grype \
+	&& rm /tmp/grype.tar.gz
+
 # Hand-installed tools carry no package metadata, so their versions are exposed as
 # labels and can be read back from the built image
 LABEL tqem.tool.node="${NODE_VERSION}" \
 	tqem.tool.yarn="${YARN_VERSION}" \
 	tqem.tool.lib-shell="${LIB_SHELL_VERSION}" \
-	tqem.tool.lib-python="${LIB_PYTHON_VERSION}"
+	tqem.tool.lib-python="${LIB_PYTHON_VERSION}" \
+	tqem.tool.grype="${GRYPE_VERSION}"
 
 # Placed last so a changing BUILD_TAG does not invalidate the cache of the
 # expensive layers above
