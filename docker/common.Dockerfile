@@ -84,7 +84,7 @@ RUN python3 -m venv /opt/venv \
 
 # The executables of the library land in the venv, with its python3 in their shebang. The SDK
 # environment of the aarch64 image puts its own python3 first, that one lacks the dependencies.
-ENV LIB_PYTHON_VERSION=1.0.0
+ENV LIB_PYTHON_VERSION=1.1.0
 RUN pip install "tqem @ git+https://github.com/tq-systems/em-lib-python@v${LIB_PYTHON_VERSION}"
 
 # Enable to use the scripts in further images
