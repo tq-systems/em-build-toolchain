@@ -62,12 +62,26 @@ reuses it. Delete it to collect the SBOMs again.
 
     make build sbom
 
-| Key                       | Default value                                    | Description                         |
-|---------------------------|--------------------------------------------------|-------------------------------------|
-| TQEM_CORE_IMAGE_SBOM_FILE | SBOM next to the core image in the aarch64 image | Core image SBOM to merge            |
-| TQEM_APP_SBOM_PATH        | artifacts/app-sboms                              | Folder of the collected app SBOMs   |
-| TQEM_SBOM_PURL_EXCLUDES   | (empty)                                          | Leave out components whose purl contains one of these texts |
-| TQEM_SBOM_OUTPUT_PATH     | deploy/doc                                       | Folder of the merged SBOM files     |
+| Key                        | Default value                                    | Description                                                 |
+|----------------------------|--------------------------------------------------|-------------------------------------------------------------|
+| TQEM_CORE_IMAGE_SBOM_FILE  | SBOM next to the core image in the aarch64 image | Core image SBOM to merge                                    |
+| TQEM_APP_SBOM_PATH         | artifacts/app-sboms                              | Folder of the collected app SBOMs                           |
+| TQEM_SBOM_PURL_EXCLUDES    | (empty)                                          | Leave out components whose purl contains one of these texts |
+| TQEM_SBOM_OUTPUT_PATH      | deploy/doc                                       | Folder of the merged SBOM files                             |
+| TQEM_SBOM_CONTACT_EMAIL    | (empty)                                          | Address for vulnerability reports                           |
+| TQEM_SBOM_MANUFACTURER     | (empty)                                          | Organisation that makes the bundle                          |
+| TQEM_SBOM_MANUFACTURER_URL | (empty)                                          | Website of that organisation                                |
+
+BSI TR-03183-2 makes the creator of the document mandatory, so the sbom target aborts without an
+address or a URL. The three keys have no default here, because the bundle belongs to whoever
+builds it. Set them in the bundle Makefile:
+
+    TQEM_SBOM_CONTACT_EMAIL = productsecurity@example.com
+    TQEM_SBOM_MANUFACTURER = Example GmbH
+    TQEM_SBOM_MANUFACTURER_URL = https://example.com
+
+They end up in metadata.manufacturer of the merged document and on the three layer components,
+because the same organisation delivers the bundle, the apps and the operating system.
 
 To merge with a locally built core image, point TQEM_CORE_IMAGE_SBOM_FILE to its
 em-image-core-<machine>.sbom-cyclonedx_merged.json.

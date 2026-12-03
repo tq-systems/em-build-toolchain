@@ -7,7 +7,9 @@
 - bundles: cve-report target checks every bundle SBOM against the vulnerability database and writes
   one report per bundle into deploy/doc; the OS packages stay out, Yocto cve-check covers them
 - docker/common: Grype 0.122.1 for the cve-report target
-- docker/common: the Python library tqem v1.0.0 and squashfs-tools for the sbom target
+- bundles: TQEM_SBOM_CONTACT_EMAIL, TQEM_SBOM_MANUFACTURER and TQEM_SBOM_MANUFACTURER_URL name
+  who to report a vulnerability to; the sbom target aborts without an address or a URL
+- docker/common: the Python library tqem v1.1.0 and squashfs-tools for the sbom target
 - go-mod apps: the Go SBOM lists the license of each module, taken from the go-licenses manifest
 - docker/README.md: list of the images with their purpose
 - app and bundle producers place artifacts into a bin subfolder of the deploy tree, apps keep a flat
