@@ -30,3 +30,19 @@
       - $DEPLOY_DIR/doc
   script:
     - make sbom
+
+# Reads the SBOM of the bundle, so the extending job names the SBOM job in needs.
+# Allowed to fail: an unreachable or stale database must not block the bundle.
+.bundle-cve-report:
+  stage: test
+  extends:
+    - .image-aarch64
+    - .gitlab-runner-tag
+  allow_failure: true
+  artifacts:
+    name: $ARTIFACT_REF
+    expire_in: 1 week
+    paths:
+      - $DEPLOY_DIR/doc
+  script:
+    - make cve-report
