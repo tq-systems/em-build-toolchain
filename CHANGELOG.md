@@ -1,3 +1,15 @@
+## [5.3.0] - 2026-12-08
+### Added
+- bundles: cve-report target checks every bundle SBOM against the vulnerability database and writes
+  one report per bundle into deploy/doc; the OS packages stay out, Yocto cve-check covers them, and
+  the CI template .bundle-cve-report runs the target
+- docker/common: Grype 0.122.1 for the cve-report target
+- bundles: TQEM_SBOM_CONTACT_EMAIL, TQEM_SBOM_MANUFACTURER and TQEM_SBOM_MANUFACTURER_URL name
+  who to report a vulnerability to; the sbom target aborts without an address or a URL
+
+### Changed
+- docker/common: the Python library tqem v1.1.0
+
 ## [5.2.0] - 2026-11-30
 ### Added
 - bundles: sbom target merges the app SBOMs of a bundle with the core image SBOM into one CycloneDX
